@@ -1,0 +1,979 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TensiSehat — Panduan Pengendalian Hipertensi</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
+          },
+          colors: {
+            clinical: {
+              bg: '#f4f7f8',
+              primary: '#0f766e',
+              primaryDark: '#115e59',
+              primaryLight: '#ccfbf1',
+              surface: '#ffffff',
+              border: '#e2e8f0',
+              ink: '#0f172a',
+              muted: '#475569',
+            }
+          },
+          boxShadow: {
+            soft: '0 4px 20px -2px rgba(15, 23, 42, 0.05), 0 2px 6px -1px rgba(15, 23, 42, 0.03)',
+            cardHover: '0 12px 28px -4px rgba(15, 118, 110, 0.10), 0 4px 10px -2px rgba(15, 23, 42, 0.04)',
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    /* Kustomisasi tampilan range slider agar halus dan konsisten */
+    input[type="range"].clinical-slider {
+      -webkit-appearance: none;
+      appearance: none;
+      background: transparent;
+      cursor: pointer;
+    }
+    input[type="range"].clinical-slider::-webkit-slider-runnable-track {
+      height: 8px;
+      border-radius: 9999px;
+      background: #e2e8f0;
+    }
+    input[type="range"].clinical-slider::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      margin-top: -6px;
+      background-color: #0f766e;
+      height: 20px;
+      width: 20px;
+      border-radius: 9999px;
+      border: 3px solid #ffffff;
+      box-shadow: 0 2px 6px rgba(15, 23, 42, 0.25);
+      transition: transform 0.15s ease, background-color 0.15s ease;
+    }
+    input[type="range"].clinical-slider::-webkit-slider-thumb:hover {
+      transform: scale(1.1);
+      background-color: #115e59;
+    }
+    input[type="range"].clinical-slider::-moz-range-track {
+      height: 8px;
+      border-radius: 9999px;
+      background: #e2e8f0;
+    }
+    input[type="range"].clinical-slider::-moz-range-thumb {
+      background-color: #0f766e;
+      height: 20px;
+      width: 20px;
+      border-radius: 9999px;
+      border: 3px solid #ffffff;
+      box-shadow: 0 2px 6px rgba(15, 23, 42, 0.25);
+      transition: transform 0.15s ease, background-color 0.15s ease;
+    }
+  </style>
+</head>
+<body class="bg-clinical-bg text-clinical-ink font-sans antialiased selection:bg-teal-100 selection:text-teal-900">
+
+  <!-- 1. Navbar Lengket (Sticky) -->
+  <header class="sticky top-0 z-40 bg-white/95 backdrop-blur border-b border-clinical-border shadow-sm">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-16">
+        <!-- Logo & Judul -->
+        <a href="#ringkasan" class="flex items-center gap-2.5 group focus:outline-none">
+          <div class="w-10 h-10 rounded-xl bg-teal-700 text-white flex items-center justify-center shadow-sm group-hover:bg-teal-800 transition">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z" />
+            </svg>
+          </div>
+          <div>
+            <span class="block text-lg font-extrabold tracking-tight text-teal-900 leading-none">TensiSehat</span>
+            <span class="block text-[11px] font-medium text-clinical-muted mt-0.5">Panduan Pengendalian Hipertensi</span>
+          </div>
+        </a>
+
+        <!-- Navigasi Desktop -->
+        <nav class="hidden md:flex items-center gap-6 text-sm font-medium text-clinical-muted" aria-label="Navigasi Utama">
+          <a href="#ringkasan" class="hover:text-teal-700 py-2 transition">Ringkasan</a>
+          <a href="#kategori" class="hover:text-teal-700 py-2 transition">Kategori</a>
+          <a href="#materi" class="hover:text-teal-700 py-2 transition">Materi Pengendalian</a>
+          <a href="#cek-mandiri" class="hover:text-teal-700 py-2 transition">Cek Mandiri</a>
+          <a href="#faq" class="hover:text-teal-700 py-2 transition">FAQ</a>
+        </nav>
+
+        <!-- Tombol Cepat ke Kalkulator & Menu Mobile -->
+        <div class="flex items-center gap-2.5">
+          <a href="#cek-mandiri" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-teal-700 hover:bg-teal-800 text-white text-xs sm:text-sm font-semibold shadow-sm transition">
+            <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z" />
+            </svg>
+            <span>Cek Tensi</span>
+          </a>
+
+          <button id="mobile-menu-btn" type="button" class="md:hidden p-2.5 rounded-xl text-clinical-muted hover:text-teal-700 hover:bg-slate-100 transition" aria-label="Buka menu navigasi" aria-expanded="false">
+            <svg id="menu-icon-open" class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
+            </svg>
+            <svg id="menu-icon-close" class="w-5 h-5 hidden" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <!-- Menu Navigasi Mobile -->
+      <div id="mobile-menu" class="md:hidden hidden border-t border-clinical-border py-3 space-y-1">
+        <a href="#ringkasan" class="mobile-nav-link block px-3 py-2.5 rounded-xl text-sm font-medium text-clinical-muted hover:bg-teal-50 hover:text-teal-800 transition">Ringkasan</a>
+        <a href="#kategori" class="mobile-nav-link block px-3 py-2.5 rounded-xl text-sm font-medium text-clinical-muted hover:bg-teal-50 hover:text-teal-800 transition">Kategori</a>
+        <a href="#materi" class="mobile-nav-link block px-3 py-2.5 rounded-xl text-sm font-medium text-clinical-muted hover:bg-teal-50 hover:text-teal-800 transition">Materi Pengendalian</a>
+        <a href="#cek-mandiri" class="mobile-nav-link block px-3 py-2.5 rounded-xl text-sm font-medium text-clinical-muted hover:bg-teal-50 hover:text-teal-800 transition">Cek Mandiri</a>
+        <a href="#faq" class="mobile-nav-link block px-3 py-2.5 rounded-xl text-sm font-medium text-clinical-muted hover:bg-teal-50 hover:text-teal-800 transition">FAQ</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-12 space-y-16 sm:space-y-20">
+
+    <!-- 2. Bagian Hero Modern Dua Kolom -->
+    <section id="ringkasan" class="scroll-mt-24">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center">
+        <!-- Kolom Kiri: Pesan Utama & CTA -->
+        <div class="lg:col-span-7 space-y-5">
+          <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-teal-50 border border-teal-200/80 text-teal-800 text-xs font-semibold">
+            <span class="w-2 h-2 rounded-full bg-teal-600 animate-pulse"></span>
+            <span>Edukasi Kesehatan Preventif &amp; Manajemen Harian</span>
+          </div>
+
+          <h1 class="text-3xl sm:text-4xl lg:text-[2.75rem] font-extrabold text-clinical-ink tracking-tight leading-[1.15]">
+            Kendalikan Tekanan Darah, Jaga Jantung Tetap Sehat Setiap Hari
+          </h1>
+
+          <p class="text-base sm:text-lg text-clinical-muted leading-relaxed max-w-2xl">
+            Hipertensi sering datang tanpa gejala jelas, namun dapat dikendalikan secara efektif melalui pola makan rendah garam, aktivitas fisik teratur, pengelolaan stres, serta kepatuhan kontrol medis. Pelajari langkah praktis yang mudah diterapkan di rumah.
+          </p>
+
+          <div class="flex flex-wrap items-center gap-3.5 pt-1">
+            <a href="#materi" class="inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl bg-teal-700 hover:bg-teal-800 text-white text-sm font-semibold shadow-sm transition">
+              <span>Jelajahi Materi Pengendalian</span>
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6" />
+              </svg>
+            </a>
+            <a href="#cek-mandiri" class="inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl bg-white hover:bg-slate-50 text-teal-800 border border-clinical-border text-sm font-semibold shadow-soft transition">
+              <span>Simulasi Cek Tensi</span>
+            </a>
+          </div>
+        </div>
+
+        <!-- Kolom Kanan: Kartu Ringkasan Target Tekanan Darah Harian -->
+        <div class="lg:col-span-5">
+          <div class="bg-clinical-surface rounded-2xl border border-clinical-border shadow-soft p-6 sm:p-7 space-y-5">
+            <div class="flex items-start justify-between gap-3 pb-4 border-b border-clinical-border">
+              <div>
+                <span class="text-xs font-bold uppercase tracking-wider text-teal-700">Target Acuan Umum</span>
+                <h2 class="text-lg font-bold text-clinical-ink mt-0.5">Ringkasan Tekanan Darah Harian</h2>
+              </div>
+              <span class="inline-flex items-center px-2.5 py-1 rounded-full text-xs font-semibold bg-emerald-100 text-emerald-800 border border-emerald-200">
+                Ideal &lt; 120/80
+              </span>
+            </div>
+
+            <div class="grid grid-cols-2 gap-3.5">
+              <div class="rounded-xl bg-teal-50/70 border border-teal-100 p-4">
+                <p class="text-xs font-semibold text-teal-800">Sistolik (Angka Atas)</p>
+                <p class="text-2xl font-extrabold text-teal-950 mt-1">&lt; 120 <span class="text-xs font-medium text-teal-700">mmHg</span></p>
+                <p class="text-[11px] text-teal-800/80 mt-1">Tekanan saat jantung memompa darah</p>
+              </div>
+              <div class="rounded-xl bg-slate-50 border border-slate-200/80 p-4">
+                <p class="text-xs font-semibold text-slate-700">Diastolik (Angka Bawah)</p>
+                <p class="text-2xl font-extrabold text-slate-900 mt-1">&lt; 80 <span class="text-xs font-medium text-slate-500">mmHg</span></p>
+                <p class="text-[11px] text-slate-500 mt-1">Tekanan saat jantung berelaksasi</p>
+              </div>
+            </div>
+
+            <div class="space-y-2.5 pt-1">
+              <div class="flex items-center justify-between text-xs sm:text-sm py-2 px-3 rounded-xl bg-slate-50 border border-slate-100">
+                <span class="text-clinical-muted font-medium">Batas garam harian</span>
+                <span class="font-bold text-clinical-ink">&lt; 5 gram / ±1 sendok teh</span>
+              </div>
+              <div class="flex items-center justify-between text-xs sm:text-sm py-2 px-3 rounded-xl bg-slate-50 border border-slate-100">
+                <span class="text-clinical-muted font-medium">Aktivitas aerobik</span>
+                <span class="font-bold text-clinical-ink">30 menit / hari (5x/minggu)</span>
+              </div>
+              <div class="flex items-center justify-between text-xs sm:text-sm py-2 px-3 rounded-xl bg-slate-50 border border-slate-100">
+                <span class="text-clinical-muted font-medium">Istirahat sebelum ukur</span>
+                <span class="font-bold text-clinical-ink">Duduk tenang 5 menit</span>
+              </div>
+            </div>
+
+            <p class="text-xs text-clinical-muted leading-relaxed">
+              Target tekanan darah individual dapat berbeda pada lansia, ibu hamil, atau penderita penyakit penyerta sesuai arahan dokter.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. Bagian Kategori Tekanan Darah -->
+    <section id="kategori" class="scroll-mt-24 space-y-6">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-3">
+        <div>
+          <span class="text-xs font-bold uppercase tracking-wider text-teal-700">Panduan Pembacaan</span>
+          <h2 class="text-2xl sm:text-3xl font-extrabold text-clinical-ink tracking-tight mt-1">Kategori Tekanan Darah</h2>
+        </div>
+        <p class="text-sm text-clinical-muted max-w-md">
+          Jika angka sistolik dan diastolik jatuh pada kategori berbeda, acuan diambil dari kategori risiko yang lebih tinggi.
+        </p>
+      </div>
+
+      <!-- Tabel Responsif untuk Layar Sedang & Besar -->
+      <div class="hidden md:block bg-clinical-surface rounded-2xl border border-clinical-border shadow-soft overflow-hidden">
+        <table class="w-full text-left border-collapse">
+          <thead>
+            <tr class="bg-slate-50/90 border-b border-clinical-border text-xs font-bold uppercase tracking-wider text-clinical-muted">
+              <th class="py-4 px-5">Kategori</th>
+              <th class="py-4 px-5">Sistolik (mmHg)</th>
+              <th class="py-4 px-5">Diastolik (mmHg)</th>
+              <th class="py-4 px-5">Penjelasan Singkat</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-clinical-border text-sm">
+            <tr class="hover:bg-slate-50/60 transition">
+              <td class="py-4 px-5">
+                <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold bg-emerald-100 text-emerald-800 border border-emerald-200">
+                  <span class="w-2 h-2 rounded-full bg-emerald-600"></span>Normal
+                </span>
+              </td>
+              <td class="py-4 px-5 font-semibold text-clinical-ink">Kurang dari 120</td>
+              <td class="py-4 px-5 font-semibold text-clinical-ink">dan Kurang dari 80</td>
+              <td class="py-4 px-5 text-clinical-muted">Kondisi tekanan darah sehat. Pertahankan pola hidup aktif, gizi seimbang, dan cek rutin.</td>
+            </tr>
+            <tr class="hover:bg-slate-50/60 transition">
+              <td class="py-4 px-5">
+                <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold bg-amber-100 text-amber-800 border border-amber-200">
+                  <span class="w-2 h-2 rounded-full bg-amber-500"></span>Meningkat / Pra-hipertensi
+                </span>
+              </td>
+              <td class="py-4 px-5 font-semibold text-clinical-ink">120 – 129</td>
+              <td class="py-4 px-5 font-semibold text-clinical-ink">dan Kurang dari 80</td>
+              <td class="py-4 px-5 text-clinical-muted">Belum tergolong hipertensi penuh, namun berisiko meningkat bila tidak mulai membatasi garam dan stres.</td>
+            </tr>
+            <tr class="hover:bg-slate-50/60 transition">
+              <td class="py-4 px-5">
+                <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold bg-orange-100 text-orange-800 border border-orange-200">
+                  <span class="w-2 h-2 rounded-full bg-orange-500"></span>Hipertensi Tahap 1
+                </span>
+              </td>
+              <td class="py-4 px-5 font-semibold text-clinical-ink">130 – 139</td>
+              <td class="py-4 px-5 font-semibold text-clinical-ink">atau 80 – 89</td>
+              <td class="py-4 px-5 text-clinical-muted">Tekanan darah mulai tinggi. Diperlukan perubahan gaya hidup konsisten dan evaluasi tenaga medis.</td>
+            </tr>
+            <tr class="hover:bg-slate-50/60 transition">
+              <td class="py-4 px-5">
+                <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold bg-red-100 text-red-800 border border-red-200">
+                  <span class="w-2 h-2 rounded-full bg-red-600"></span>Hipertensi Tahap 2
+                </span>
+              </td>
+              <td class="py-4 px-5 font-semibold text-clinical-ink">140 atau lebih</td>
+              <td class="py-4 px-5 font-semibold text-clinical-ink">atau 90 atau lebih</td>
+              <td class="py-4 px-5 text-clinical-muted">Tekanan darah tinggi signifikan. Perlu pemeriksaan dokter rutin, pengaturan pola hidup, dan terapi obat sesuai anjuran.</td>
+            </tr>
+            <tr class="hover:bg-slate-50/60 transition">
+              <td class="py-4 px-5">
+                <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold bg-rose-200/80 text-rose-950 border border-rose-300">
+                  <span class="w-2 h-2 rounded-full bg-rose-700 animate-ping"></span>Krisis Hipertensi
+                </span>
+              </td>
+              <td class="py-4 px-5 font-semibold text-rose-900">Lebih dari 180</td>
+              <td class="py-4 px-5 font-semibold text-rose-900">dan/atau Lebih dari 120</td>
+              <td class="py-4 px-5 text-clinical-muted">Kondisi darurat medis. Tunggu beberapa menit lalu ukur ulang; segera ke IGD jika tetap tinggi atau muncul gejala bahaya.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <!-- Kartu Responsif untuk HP (Mobile) -->
+      <div class="grid grid-cols-1 gap-4 md:hidden">
+        <div class="bg-clinical-surface rounded-2xl border border-clinical-border shadow-soft p-5 space-y-2.5">
+          <div class="flex items-center justify-between">
+            <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold bg-emerald-100 text-emerald-800 border border-emerald-200">
+              <span class="w-2 h-2 rounded-full bg-emerald-600"></span>Normal
+            </span>
+            <span class="text-xs font-bold text-clinical-ink">&lt; 120 / &lt; 80 mmHg</span>
+          </div>
+          <p class="text-sm text-clinical-muted">Kondisi tekanan darah sehat. Pertahankan pola hidup aktif, gizi seimbang, dan pantau secara berkala.</p>
+        </div>
+
+        <div class="bg-clinical-surface rounded-2xl border border-clinical-border shadow-soft p-5 space-y-2.5">
+          <div class="flex items-center justify-between">
+            <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold bg-amber-100 text-amber-800 border border-amber-200">
+              <span class="w-2 h-2 rounded-full bg-amber-500"></span>Meningkat / Pra-hipertensi
+            </span>
+            <span class="text-xs font-bold text-clinical-ink">120–129 / &lt; 80 mmHg</span>
+          </div>
+          <p class="text-sm text-clinical-muted">Mulai kurangi asupan natrium, perbanyak sayur dan buah, serta kelola stres agar tidak berkembang menjadi hipertensi.</p>
+        </div>
+
+        <div class="bg-clinical-surface rounded-2xl border border-clinical-border shadow-soft p-5 space-y-2.5">
+          <div class="flex items-center justify-between">
+            <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold bg-orange-100 text-orange-800 border border-orange-200">
+              <span class="w-2 h-2 rounded-full bg-orange-500"></span>Hipertensi Tahap 1
+            </span>
+            <span class="text-xs font-bold text-clinical-ink">130–139 atau 80–89 mmHg</span>
+          </div>
+          <p class="text-sm text-clinical-muted">Perlu perubahan gaya hidup terukur dan konsultasi ke fasilitas kesehatan untuk penilaian risiko kardiovaskular.</p>
+        </div>
+
+        <div class="bg-clinical-surface rounded-2xl border border-clinical-border shadow-soft p-5 space-y-2.5">
+          <div class="flex items-center justify-between">
+            <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold bg-red-100 text-red-800 border border-red-200">
+              <span class="w-2 h-2 rounded-full bg-red-600"></span>Hipertensi Tahap 2
+            </span>
+            <span class="text-xs font-bold text-clinical-ink">≥ 140 atau ≥ 90 mmHg</span>
+          </div>
+          <p class="text-sm text-clinical-muted">Memerlukan pendampingan dokter, penyesuaian gaya hidup ketat, serta pengobatan rutin sesuai resep.</p>
+        </div>
+
+        <div class="bg-clinical-surface rounded-2xl border border-rose-200 shadow-soft p-5 space-y-2.5">
+          <div class="flex items-center justify-between">
+            <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold bg-rose-200/80 text-rose-950 border border-rose-300">
+              <span class="w-2 h-2 rounded-full bg-rose-700"></span>Krisis Hipertensi
+            </span>
+            <span class="text-xs font-bold text-rose-900">&gt; 180 dan/atau &gt; 120 mmHg</span>
+          </div>
+          <p class="text-sm text-clinical-muted">Segera cari bantuan medis darurat terutama bila disertai nyeri dada, sesak napas, gangguan penglihatan, atau mati rasa.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. Bagian Materi Pengendalian Berformat Tab/Filter Interaktif -->
+    <section id="materi" class="scroll-mt-24 space-y-6">
+      <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-4">
+        <div>
+          <span class="text-xs font-bold uppercase tracking-wider text-teal-700">Strategi Terarah</span>
+          <h2 class="text-2xl sm:text-3xl font-extrabold text-clinical-ink tracking-tight mt-1">Materi Pengendalian Hipertensi</h2>
+          <p class="text-sm sm:text-base text-clinical-muted mt-1">Pilih topik di bawah untuk menyaring panduan praktis harian.</p>
+        </div>
+
+        <!-- Tab / Tombol Filter -->
+        <div id="materi-tabs" class="flex flex-wrap gap-2" role="tablist" aria-label="Filter Materi Pengendalian">
+          <button type="button" data-filter="all" role="tab" aria-selected="true" class="materi-tab px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-teal-700 text-white shadow-sm transition">
+            Semua Materi
+          </button>
+          <button type="button" data-filter="diet" role="tab" aria-selected="false" class="materi-tab px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-white text-clinical-muted hover:text-teal-800 hover:bg-teal-50/70 border border-clinical-border transition">
+            Pola Makan &amp; Garam
+          </button>
+          <button type="button" data-filter="lifestyle" role="tab" aria-selected="false" class="materi-tab px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-white text-clinical-muted hover:text-teal-800 hover:bg-teal-50/70 border border-clinical-border transition">
+            Aktivitas &amp; Gaya Hidup
+          </button>
+          <button type="button" data-filter="medication" role="tab" aria-selected="false" class="materi-tab px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-white text-clinical-muted hover:text-teal-800 hover:bg-teal-50/70 border border-clinical-border transition">
+            Obat &amp; Kontrol Rutin
+          </button>
+        </div>
+      </div>
+
+      <!-- Grid Kartu Materi (Diisi/Difilter via JavaScript) -->
+      <div id="materi-grid" class="grid grid-cols-1 md:grid-cols-2 gap-6"></div>
+    </section>
+
+    <!-- 5. Bagian Kalkulator / Simulasi Cek Tekanan Darah Interaktif -->
+    <section id="cek-mandiri" class="scroll-mt-24 space-y-6">
+      <div>
+        <span class="text-xs font-bold uppercase tracking-wider text-teal-700">Alat Bantu Edukasi</span>
+        <h2 class="text-2xl sm:text-3xl font-extrabold text-clinical-ink tracking-tight mt-1">Simulasi Cek Tekanan Darah</h2>
+        <p class="text-sm sm:text-base text-clinical-muted mt-1">
+          Geser slider, ketik nilai pengukuran, atau pilih preset cepat untuk melihat gambaran kategori tekanan darah dan saran tindak lanjut.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-start">
+        <!-- Kolom Input & Preset (7 kolom) -->
+        <div class="lg:col-span-7 bg-clinical-surface rounded-2xl border border-clinical-border shadow-soft p-6 sm:p-7 space-y-6">
+          <!-- Preset Cepat -->
+          <div>
+            <span class="block text-xs font-bold uppercase tracking-wider text-clinical-muted mb-2.5">Preset Simulasi Cepat</span>
+            <div class="flex flex-wrap gap-2">
+              <button type="button" data-preset="115,75" class="preset-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-slate-100 hover:bg-teal-50 hover:text-teal-800 hover:border-teal-300 text-clinical-ink border border-slate-200 transition">
+                115/75
+              </button>
+              <button type="button" data-preset="125,78" class="preset-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-slate-100 hover:bg-teal-50 hover:text-teal-800 hover:border-teal-300 text-clinical-ink border border-slate-200 transition">
+                125/78
+              </button>
+              <button type="button" data-preset="135,85" class="preset-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-slate-100 hover:bg-teal-50 hover:text-teal-800 hover:border-teal-300 text-clinical-ink border border-slate-200 transition">
+                135/85
+              </button>
+              <button type="button" data-preset="148,94" class="preset-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-slate-100 hover:bg-teal-50 hover:text-teal-800 hover:border-teal-300 text-clinical-ink border border-slate-200 transition">
+                148/94
+              </button>
+            </div>
+          </div>
+
+          <!-- Input & Slider Sistolik -->
+          <div class="space-y-2.5 pt-2 border-t border-clinical-border">
+            <div class="flex items-center justify-between gap-4">
+              <label for="input-sistolik" class="text-sm font-bold text-clinical-ink">Tekanan Sistolik (mmHg)</label>
+              <input id="input-sistolik" type="number" min="70" max="240" value="115" class="w-24 px-3 py-2 rounded-xl border border-slate-300 text-right font-bold text-clinical-ink focus:outline-none focus:ring-2 focus:ring-teal-600 focus:border-teal-600 transition" />
+            </div>
+            <input id="slider-sistolik" type="range" min="70" max="240" value="115" class="clinical-slider w-full" aria-label="Geser nilai sistolik" />
+            <div class="flex justify-between text-[11px] font-medium text-clinical-muted">
+              <span>70 mmHg</span>
+              <span>120 (Normal)</span>
+              <span>140 (Tahap 2)</span>
+              <span>240 mmHg</span>
+            </div>
+          </div>
+
+          <!-- Input & Slider Diastolik -->
+          <div class="space-y-2.5 pt-2 border-t border-clinical-border">
+            <div class="flex items-center justify-between gap-4">
+              <label for="input-diastolik" class="text-sm font-bold text-clinical-ink">Tekanan Diastolik (mmHg)</label>
+              <input id="input-diastolik" type="number" min="40" max="150" value="75" class="w-24 px-3 py-2 rounded-xl border border-slate-300 text-right font-bold text-clinical-ink focus:outline-none focus:ring-2 focus:ring-teal-600 focus:border-teal-600 transition" />
+            </div>
+            <input id="slider-diastolik" type="range" min="40" max="150" value="75" class="clinical-slider w-full" aria-label="Geser nilai diastolik" />
+            <div class="flex justify-between text-[11px] font-medium text-clinical-muted">
+              <span>40 mmHg</span>
+              <span>80 (Normal)</span>
+              <span>90 (Tahap 2)</span>
+              <span>150 mmHg</span>
+            </div>
+          </div>
+
+          <!-- Tombol Simpan ke Riwayat Sesi -->
+          <div class="flex flex-wrap items-center justify-between gap-3 pt-2">
+            <button id="simpan-riwayat-btn" type="button" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-teal-700 hover:bg-teal-800 text-white text-sm font-semibold shadow-sm transition">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4" />
+              </svg>
+              <span>Catat ke Riwayat Sesi</span>
+            </button>
+            <span id="status-validasi" class="text-xs font-medium text-rose-600 hidden"></span>
+          </div>
+
+          <!-- Disclaimer Edukasi -->
+          <div class="rounded-xl bg-amber-50/90 border border-amber-200/90 p-4 text-xs text-amber-950 leading-relaxed">
+            <strong class="font-bold">Disclaimer Edukasi:</strong> Hasil simulasi ini hanya bertujuan memberikan gambaran edukatif berdasarkan rentang kategori umum dan bukan merupakan diagnosis medis. Selalu konsultasikan hasil pengukuran tekanan darah Anda dengan dokter atau tenaga kesehatan profesional.
+          </div>
+        </div>
+
+        <!-- Kolom Hasil Kategori, Saran & Riwayat Sesi (5 kolom) -->
+        <div class="lg:col-span-5 space-y-6">
+          <!-- Kartu Hasil Visual -->
+          <div id="hasil-card" class="bg-clinical-surface rounded-2xl border border-clinical-border shadow-soft p-6 space-y-4 transition">
+            <div class="flex items-center justify-between gap-2">
+              <span class="text-xs font-bold uppercase tracking-wider text-clinical-muted">Hasil Simulasi Saat Ini</span>
+              <span id="hasil-badge" class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold bg-emerald-100 text-emerald-800 border border-emerald-200">
+                <span id="hasil-dot" class="w-2 h-2 rounded-full bg-emerald-600"></span>
+                <span id="hasil-label">Normal</span>
+              </span>
+            </div>
+
+            <div class="flex items-baseline gap-2">
+              <span id="hasil-angka" class="text-4xl font-extrabold text-clinical-ink tracking-tight">115/75</span>
+              <span class="text-sm font-semibold text-clinical-muted">mmHg</span>
+            </div>
+
+            <div class="pt-2 border-t border-clinical-border space-y-1.5">
+              <h3 class="text-sm font-bold text-clinical-ink">Saran Tindak Lanjut</h3>
+              <p id="hasil-saran" class="text-sm text-clinical-muted leading-relaxed"></p>
+            </div>
+          </div>
+
+          <!-- Kartu Riwayat Pengecekan Singkat di Sesi Halaman -->
+          <div class="bg-clinical-surface rounded-2xl border border-clinical-border shadow-soft p-6 space-y-4">
+            <div class="flex items-center justify-between">
+              <div>
+                <h3 class="text-sm font-bold text-clinical-ink">Riwayat Sesi Halaman</h3>
+                <p class="text-xs text-clinical-muted">Tersimpan sementara selama halaman ini terbuka</p>
+              </div>
+              <button id="hapus-riwayat-btn" type="button" class="text-xs font-semibold text-clinical-muted hover:text-rose-700 transition hidden">
+                Hapus
+              </button>
+            </div>
+
+            <ul id="riwayat-list" class="space-y-2.5 text-sm">
+              <li id="riwayat-kosong" class="text-xs text-clinical-muted bg-slate-50 border border-dashed border-slate-200 rounded-xl p-4 text-center">
+                Belum ada catatan tersimpan. Klik <strong>"Catat ke Riwayat Sesi"</strong> untuk merekam simulasi.
+              </li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. Bagian FAQ Akordeon Interaktif -->
+    <section id="faq" class="scroll-mt-24 space-y-6">
+      <div class="max-w-2xl">
+        <span class="text-xs font-bold uppercase tracking-wider text-teal-700">Pertanyaan Umum</span>
+        <h2 class="text-2xl sm:text-3xl font-extrabold text-clinical-ink tracking-tight mt-1">Pertanyaan yang Sering Diajukan (FAQ)</h2>
+        <p class="text-sm sm:text-base text-clinical-muted mt-1">
+          Jawaban ringkas berbasis prinsip edukasi kesehatan untuk membantu pemahaman sehari-hari.
+        </p>
+      </div>
+
+      <div id="faq-container" class="space-y-3 max-w-4xl"></div>
+    </section>
+
+  </main>
+
+  <!-- Footer Rapi -->
+  <footer class="bg-clinical-surface border-t border-clinical-border mt-16">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
+      <div class="flex flex-col md:flex-row md:items-center justify-between gap-6 pb-8 border-b border-clinical-border">
+        <div class="flex items-center gap-2.5">
+          <div class="w-9 h-9 rounded-xl bg-teal-700 text-white flex items-center justify-center">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z" />
+            </svg>
+          </div>
+          <div>
+            <p class="text-sm font-extrabold text-teal-900">TensiSehat</p>
+            <p class="text-xs text-clinical-muted">Panduan Edukasi Pengendalian Hipertensi</p>
+          </div>
+        </div>
+
+        <div class="flex flex-wrap gap-x-6 gap-y-2 text-xs sm:text-sm font-medium text-clinical-muted">
+          <a href="#ringkasan" class="hover:text-teal-700 transition">Ringkasan</a>
+          <a href="#kategori" class="hover:text-teal-700 transition">Kategori</a>
+          <a href="#materi" class="hover:text-teal-700 transition">Materi Pengendalian</a>
+          <a href="#cek-mandiri" class="hover:text-teal-700 transition">Cek Mandiri</a>
+          <a href="#faq" class="hover:text-teal-700 transition">FAQ</a>
+        </div>
+      </div>
+
+      <div class="pt-6 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 text-xs text-clinical-muted">
+        <p>© <span id="tahun-footer">2026</span> TensiSehat. Konten bersifat edukatif dan tidak menggantikan saran medis langsung.</p>
+        <p>Utamakan pemeriksaan rutin di puskesmas, klinik, atau rumah sakit terdekat.</p>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // =========================================================================
+    // DATA MATERI PENGENDALIAN HIPERTENSI
+    // =========================================================================
+    const MATERI_DATA = [
+      {
+        id: 'diet-garam',
+        category: 'diet',
+        categoryLabel: 'Pola Makan & Garam',
+        badgeClass: 'bg-teal-50 text-teal-800 border-teal-200',
+        title: 'Membatasi Garam & Natrium Tersembunyi',
+        summary: 'Asupan natrium berlebih menahan cairan dalam tubuh dan meningkatkan tekanan pada dinding pembuluh darah.',
+        points: [
+          'Batasi konsumsi garam meja hingga maksimal kurang dari 5 gram (sekitar 1 sendok teh) natrium/garam setara per hari sesuai anjuran gizi.',
+          'Waspadai sumber natrium tersembunyi seperti kecap asin, saus instan, kaldu bubuk, makanan kaleng, dan camilan asin.',
+          'Biasakan membaca label nutrisi pada kemasan dan pilih produk dengan kadar natrium lebih rendah.'
+        ],
+        tip: 'Gunakan bumbu alami seperti bawang putih, jahe, kunyit, jeruk nipis, dan daun aromatik agar masakan tetap gurih tanpa menambah garam.'
+      },
+      {
+        id: 'diet-seimbang',
+        category: 'diet',
+        categoryLabel: 'Pola Makan & Garam',
+        badgeClass: 'bg-teal-50 text-teal-800 border-teal-200',
+        title: 'Pola Makan Kaya Kalium, Serat & Gizi Seimbang',
+        summary: 'Pola makan seperti pendekatan DASH membantu menyeimbangkan efek natrium dan mendukung kelenturan pembuluh darah.',
+        points: [
+          'Penuhi piring makan dengan sayuran hijau, buah segar (seperti pisang, jeruk, pepaya, tomat), serta biji-bijian utuh.',
+          'Pilih sumber protein rendah lemak seperti ikan, tahu, tempe, kacang-kacangan, atau daging tanpa lemak.',
+          'Kurangi lemak jenuh, gorengan berlebihan, serta minuman tinggi gula tambahan.'
+        ],
+        tip: 'Tambahkan minimal satu porsi sayur atau buah pada setiap waktu makan utama.'
+      },
+      {
+        id: 'aktivitas-fisik',
+        category: 'lifestyle',
+        categoryLabel: 'Aktivitas & Gaya Hidup',
+        badgeClass: 'bg-emerald-50 text-emerald-800 border-emerald-200',
+        title: 'Aktivitas Fisik Aerobik Teratur',
+        summary: 'Gerak tubuh rutin memperkuat otot jantung sehingga memompa darah lebih efisien dengan tekanan yang lebih rendah.',
+        points: [
+          'Lakukan olahraga aerobik intensitas sedang seperti jalan cepat, bersepeda santai, berenang, atau senam.',
+          'Targetkan sekitar 30 menit per hari, setidaknya 5 hari dalam seminggu (atau sekitar 150 menit per minggu) bila kondisi memungkinkan.',
+          'Mulai secara bertahap dengan pemanasan dan pendinginan, serta hentikan bila muncul pusing hebat atau nyeri dada.'
+        ],
+        tip: 'Jika jadwal padat, bagi aktivitas fisik menjadi dua atau tiga sesi singkat 10–15 menit sepanjang hari.'
+      },
+      {
+        id: 'stres-tidur',
+        category: 'lifestyle',
+        categoryLabel: 'Aktivitas & Gaya Hidup',
+        badgeClass: 'bg-emerald-50 text-emerald-800 border-emerald-200',
+        title: 'Manajemen Stres, Tidur Cukup & Bebas Rokok',
+        summary: 'Stres berkepanjangan, kurang tidur, dan paparan asap rokok memicu lonjakan hormon stres serta penyempitan pembuluh darah.',
+        points: [
+          'Upayakan tidur berkualitas 7–9 jam per malam dengan jadwal tidur dan bangun yang konsisten.',
+          'Latih teknik relaksasi sederhana seperti pernapasan dalam, peregangan ringan, atau jeda istirahat di sela pekerjaan.',
+          'Hindari merokok maupun paparan asap rokok serta batasi konsumsi alkohol dan kafein berlebih.'
+        ],
+        tip: 'Jauhkan gawai 30–60 menit sebelum tidur agar waktu istirahat lebih nyenyak.'
+      },
+      {
+        id: 'kepatuhan-obat',
+        category: 'medication',
+        categoryLabel: 'Obat & Kontrol Rutin',
+        badgeClass: 'bg-sky-50 text-sky-800 border-sky-200',
+        title: 'Minum Obat Teratur Sesuai Resep Dokter',
+        summary: 'Obat antihipertensi bekerja menjaga tekanan darah tetap stabil untuk melindungi jantung, otak, mata, dan ginjal.',
+        points: [
+          'Minum obat pada jam yang sama setiap hari sesuai anjuran dokter, meskipun tekanan darah sudah terasa normal atau tidak ada keluhan.',
+          'Jangan menghentikan atau mengubah dosis obat secara mandiri tanpa berkonsultasi terlebih dahulu.',
+          'Catat bila mengalami efek samping ringan dan sampaikan saat jadwal kontrol berikutnya.'
+        ],
+        tip: 'Gunakan pengingat alarm harian atau kotak obat mingguan agar tidak terlewat.'
+      },
+      {
+        id: 'kontrol-pemantauan',
+        category: 'medication',
+        categoryLabel: 'Obat & Kontrol Rutin',
+        badgeClass: 'bg-sky-50 text-sky-800 border-sky-200',
+        title: 'Pemantauan Rutin & Kontrol ke Fasilitas Kesehatan',
+        summary: 'Pencatatan tekanan darah berkala membantu dokter menilai efektivitas perawatan dari waktu ke waktu.',
+        points: [
+          'Ukur tekanan darah dalam posisi duduk tenang, kaki menapak lantai, lengan sejajar jantung, dan setelah buang air kecil.',
+          'Catat tanggal, jam, hasil sistolik/diastolik, serta kondisi saat pengukuran (misalnya setelah aktivitas atau kurang tidur).',
+          'Lakukan kontrol rutin sesuai jadwal serta pemeriksaan penunjang yang disarankan tenaga kesehatan.'
+        ],
+        tip: 'Hindari minum kopi, berolahraga berat, atau merokok minimal 30 menit sebelum mengukur tekanan darah.'
+      }
+    ];
+
+    // =========================================================================
+    // DATA FAQ AKORDEON
+    // =========================================================================
+    const FAQ_DATA = [
+      {
+        q: 'Apakah obat hipertensi harus diminum seumur hidup?',
+        a: 'Tidak selalu sama untuk setiap orang, namun banyak penderita hipertensi membutuhkan terapi jangka panjang agar tekanan darah tetap terkendali. Dokter akan mengevaluasi respons tubuh, target tekanan darah, dan perubahan gaya hidup Anda secara berkala. Jangan menghentikan obat sendiri tanpa arahan dokter karena tekanan darah dapat melonjak kembali.'
+      },
+      {
+        q: 'Berapa batas konsumsi garam harian yang dianjurkan?',
+        a: 'Secara umum, anjuran konsumsi garam dibatasi kurang dari 5 gram per hari (sekitar 1 sendok teh garam dapur per hari, setara sekitar 2.000 mg natrium), atau lebih ketat sesuai kondisi medis tertentu. Perhatikan juga bumbu penyedap, saus, dan makanan olahan kemasan yang sering mengandung natrium tinggi.'
+      },
+      {
+        q: 'Bagaimana cara mengukur tekanan darah yang tepat di rumah?',
+        a: 'Duduklah dengan tenang selama 5 menit sebelum pengukuran, kosongkan kandung kemih, dan hindari kafein, olahraga, atau merokok 30 menit sebelumnya. Sandarkan punggung, letakkan kedua kaki rata di lantai (tidak menyilang), dan posisikan manset pada lengan atas yang terbuka setinggi posisi jantung. Ukur 1–2 kali dengan jeda 1–2 menit dan catat hasilnya.'
+      },
+      {
+        q: 'Mengapa hipertensi sering disebut "silent killer" (pembunuh senyap)?',
+        a: 'Karena sebagian besar penderita hipertensi tidak merasakan gejala khusus hingga tekanan darah sudah cukup tinggi atau menimbulkan komplikasi. Oleh karena itu, pemeriksaan tekanan darah secara rutin sangat penting meskipun tubuh terasa bugar.'
+      },
+      {
+        q: 'Kapan seseorang perlu segera mencari pertolongan medis darurat?',
+        a: 'Segera cari bantuan medis darurat jika angka tekanan darah sangat tinggi (misalnya di atas 180/120 mmHg setelah diukur ulang beberapa menit) atau disertai gejala bahaya seperti nyeri/tekanan di dada, sesak napas, pandangan kabur, mati rasa atau lemas mendadak pada wajah/lengan/kaki, maupun kesulitan berbicara.'
+      }
+    ];
+
+    // =========================================================================
+    // RENDER MATERI & FILTER INTERAKTIF
+    // =========================================================================
+    const materiGrid = document.getElementById('materi-grid');
+    const materiTabs = document.querySelectorAll('.materi-tab');
+
+    function renderMateri(filter = 'all') {
+      const items = filter === 'all'
+        ? MATERI_DATA
+        : MATERI_DATA.filter((item) => item.category === filter);
+
+      materiGrid.innerHTML = items.map((item) => `
+        <article class="bg-clinical-surface rounded-2xl border border-clinical-border shadow-soft hover:shadow-cardHover p-6 flex flex-col justify-between gap-5 transition duration-200">
+          <div class="space-y-4">
+            <div class="flex items-center justify-between gap-2">
+              <span class="inline-flex items-center px-3 py-1 rounded-full text-xs font-bold border ${item.badgeClass}">
+                ${item.categoryLabel}
+              </span>
+            </div>
+
+            <div>
+              <h3 class="text-lg font-bold text-clinical-ink leading-snug">${item.title}</h3>
+              <p class="text-sm text-clinical-muted mt-1.5 leading-relaxed">${item.summary}</p>
+            </div>
+
+            <ul class="space-y-2.5 pt-1">
+              ${item.points.map((pt) => `
+                <li class="flex items-start gap-2.5 text-sm text-clinical-ink/90 leading-relaxed">
+                  <svg class="w-4 h-4 text-teal-700 shrink-0 mt-1" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24" aria-hidden="true">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+                  </svg>
+                  <span>${pt}</span>
+                </li>
+              `).join('')}
+            </ul>
+          </div>
+
+          <div class="rounded-xl bg-teal-50/75 border border-teal-200/70 p-3.5 text-xs text-teal-950 leading-relaxed">
+            <span class="font-bold text-teal-800">Tips Harian:</span> ${item.tip}
+          </div>
+        </article>
+      `).join('');
+    }
+
+    materiTabs.forEach((tab) => {
+      tab.addEventListener('click', () => {
+        const selectedFilter = tab.getAttribute('data-filter');
+
+        materiTabs.forEach((btn) => {
+          const isActive = btn === tab;
+          btn.setAttribute('aria-selected', isActive ? 'true' : 'false');
+          if (isActive) {
+            btn.className = 'materi-tab px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-teal-700 text-white shadow-sm transition';
+          } else {
+            btn.className = 'materi-tab px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-white text-clinical-muted hover:text-teal-800 hover:bg-teal-50/70 border border-clinical-border transition';
+          }
+        });
+
+        renderMateri(selectedFilter);
+      });
+    });
+
+    renderMateri('all');
+
+    // =========================================================================
+    // KALKULATOR / SIMULASI CEK TEKANAN DARAH
+    // =========================================================================
+    const inputSys = document.getElementById('input-sistolik');
+    const sliderSys = document.getElementById('slider-sistolik');
+    const inputDia = document.getElementById('input-diastolik');
+    const sliderDia = document.getElementById('slider-diastolik');
+    const statusValidasi = document.getElementById('status-validasi');
+
+    const hasilCard = document.getElementById('hasil-card');
+    const hasilBadge = document.getElementById('hasil-badge');
+    const hasilDot = document.getElementById('hasil-dot');
+    const hasilLabel = document.getElementById('hasil-label');
+    const hasilAngka = document.getElementById('hasil-angka');
+    const hasilSaran = document.getElementById('hasil-saran');
+
+    const presetButtons = document.querySelectorAll('.preset-btn');
+    const simpanRiwayatBtn = document.getElementById('simpan-riwayat-btn');
+    const hapusRiwayatBtn = document.getElementById('hapus-riwayat-btn');
+    const riwayatList = document.getElementById('riwayat-list');
+    const riwayatKosong = document.getElementById('riwayat-kosong');
+
+    let riwayatSesi = [];
+
+    function evaluasiTekananDarah(sys, dia) {
+      if (sys > 180 || dia > 120) {
+        return {
+          label: 'Krisis Hipertensi',
+          badgeClass: 'bg-rose-200/80 text-rose-950 border-rose-300',
+          dotClass: 'bg-rose-700 animate-ping',
+          cardBorderClass: 'border-rose-300',
+          saran: 'Angka berada pada rentang krisis hipertensi. Tunggu 5 menit lalu ukur ulang. Jika tetap tinggi atau muncul nyeri dada, sesak napas, gangguan penglihatan, atau mati rasa, segera cari pertolongan medis darurat.'
+        };
+      }
+      if (sys >= 140 || dia >= 90) {
+        return {
+          label: 'Hipertensi Tahap 2',
+          badgeClass: 'bg-red-100 text-red-800 border-red-200',
+          dotClass: 'bg-red-600',
+          cardBorderClass: 'border-red-200',
+          saran: 'Masuk gambaran Hipertensi Tahap 2. Disarankan segera berkonsultasi dengan dokter untuk evaluasi menyeluruh, pengaturan pola hidup ketat, serta pengobatan rutin bila dianjurkan.'
+        };
+      }
+      if (sys >= 130 || dia >= 80) {
+        return {
+          label: 'Hipertensi Tahap 1',
+          badgeClass: 'bg-orange-100 text-orange-800 border-orange-200',
+          dotClass: 'bg-orange-500',
+          cardBorderClass: 'border-orange-200',
+          saran: 'Masuk gambaran Hipertensi Tahap 1. Terapkan pembatasan garam, perbanyak sayur dan buah, lakukan aktivitas fisik teratur, serta jadwalkan pemeriksaan ke fasilitas kesehatan.'
+        };
+      }
+      if (sys >= 120 && dia < 80) {
+        return {
+          label: 'Meningkat / Pra-hipertensi',
+          badgeClass: 'bg-amber-100 text-amber-800 border-amber-200',
+          dotClass: 'bg-amber-500',
+          cardBorderClass: 'border-amber-200',
+          saran: 'Tekanan darah mulai meningkat di atas rentang normal. Pertahankan kebiasaan sehat, kurangi makanan tinggi natrium, kelola stres, dan pantau tekanan darah secara berkala.'
+        };
+      }
+      return {
+        label: 'Normal',
+        badgeClass: 'bg-emerald-100 text-emerald-800 border-emerald-200',
+        dotClass: 'bg-emerald-600',
+        cardBorderClass: 'border-emerald-200',
+        saran: 'Tekanan darah berada pada rentang normal. Pertahankan pola makan seimbang, aktivitas fisik rutin, tidur cukup, serta cek tekanan darah secara berkala.'
+      };
+    }
+
+    function sinkronkanDanTampilkan(sysRaw, diaRaw) {
+      const sys = Number(sysRaw);
+      const dia = Number(diaRaw);
+
+      if (Number.isNaN(sys) || Number.isNaN(dia) || sys < 50 || sys > 280 || dia < 30 || dia > 180) {
+        statusValidasi.textContent = 'Masukkan nilai sistolik (50–280) dan diastolik (30–180) yang valid.';
+        statusValidasi.classList.remove('hidden');
+        return;
+      }
+
+      statusValidasi.classList.add('hidden');
+
+      inputSys.value = sys;
+      inputDia.value = dia;
+      sliderSys.value = Math.min(Math.max(sys, Number(sliderSys.min)), Number(sliderSys.max));
+      sliderDia.value = Math.min(Math.max(dia, Number(sliderDia.min)), Number(sliderDia.max));
+
+      const hasil = evaluasiTekananDarah(sys, dia);
+
+      hasilAngka.textContent = `${sys}/${dia}`;
+      hasilLabel.textContent = hasil.label;
+      hasilSaran.textContent = hasil.saran;
+      hasilBadge.className = `inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold border ${hasil.badgeClass}`;
+      hasilDot.className = `w-2 h-2 rounded-full ${hasil.dotClass}`;
+      hasilCard.className = `bg-clinical-surface rounded-2xl border shadow-soft p-6 space-y-4 transition ${hasil.cardBorderClass}`;
+
+      presetButtons.forEach((btn) => {
+        const isMatch = btn.getAttribute('data-preset') === `${sys},${dia}`;
+        if (isMatch) {
+          btn.className = 'preset-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-teal-700 text-white border border-teal-700 shadow-sm transition';
+        } else {
+          btn.className = 'preset-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-slate-100 hover:bg-teal-50 hover:text-teal-800 hover:border-teal-300 text-clinical-ink border border-slate-200 transition';
+        }
+      });
+    }
+
+    sliderSys.addEventListener('input', () => sinkronkanDanTampilkan(sliderSys.value, inputDia.value));
+    sliderDia.addEventListener('input', () => sinkronkanDanTampilkan(inputSys.value, sliderDia.value));
+    inputSys.addEventListener('input', () => {
+      if (inputSys.value !== '') sinkronkanDanTampilkan(inputSys.value, inputDia.value);
+    });
+    inputDia.addEventListener('input', () => {
+      if (inputDia.value !== '') sinkronkanDanTampilkan(inputSys.value, inputDia.value);
+    });
+
+    presetButtons.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const [pSys, pDia] = btn.getAttribute('data-preset').split(',');
+        sinkronkanDanTampilkan(pSys, pDia);
+      });
+    });
+
+    function renderRiwayat() {
+      if (riwayatSesi.length === 0) {
+        riwayatList.innerHTML = '';
+        riwayatList.appendChild(riwayatKosong);
+        hapusRiwayatBtn.classList.add('hidden');
+        return;
+      }
+
+      hapusRiwayatBtn.classList.remove('hidden');
+      riwayatList.innerHTML = riwayatSesi.map((entry) => `
+        <li class="flex items-center justify-between gap-3 p-3 rounded-xl bg-slate-50 border border-slate-200/80">
+          <div>
+            <p class="font-bold text-clinical-ink">${entry.sys}/${entry.dia} <span class="text-xs font-normal text-clinical-muted">mmHg</span></p>
+            <p class="text-[11px] text-clinical-muted">${entry.waktu}</p>
+          </div>
+          <span class="inline-flex items-center px-2.5 py-1 rounded-full text-[11px] font-bold border ${entry.badgeClass}">
+            ${entry.label}
+          </span>
+        </li>
+      `).join('');
+    }
+
+    simpanRiwayatBtn.addEventListener('click', () => {
+      const sys = Number(inputSys.value);
+      const dia = Number(inputDia.value);
+      if (Number.isNaN(sys) || Number.isNaN(dia) || sys < 50 || sys > 280 || dia < 30 || dia > 180) {
+        statusValidasi.textContent = 'Periksa kembali nilai sistolik dan diastolik sebelum mencatat.';
+        statusValidasi.classList.remove('hidden');
+        return;
+      }
+
+      const hasil = evaluasiTekananDarah(sys, dia);
+      const sekarang = new Date().toLocaleTimeString('id-ID', { hour: '2-digit', minute: '2-digit', second: '2-digit' });
+
+      riwayatSesi.unshift({
+        sys,
+        dia,
+        label: hasil.label,
+        badgeClass: hasil.badgeClass,
+        waktu: `Pukul ${sekarang}`
+      });
+
+      if (riwayatSesi.length > 6) {
+        riwayatSesi = riwayatSesi.slice(0, 6);
+      }
+
+      renderRiwayat();
+    });
+
+    hapusRiwayatBtn.addEventListener('click', () => {
+      riwayatSesi = [];
+      renderRiwayat();
+    });
+
+    sinkronkanDanTampilkan(115, 75);
+
+    // =========================================================================
+    // RENDER FAQ AKORDEON INTERAKTIF
+    // =========================================================================
+    const faqContainer = document.getElementById('faq-container');
+
+    faqContainer.innerHTML = FAQ_DATA.map((item, idx) => `
+      <div class="bg-clinical-surface rounded-2xl border border-clinical-border shadow-soft overflow-hidden">
+        <button type="button" data-faq-index="${idx}" aria-expanded="false" class="faq-trigger w-full px-5 sm:px-6 py-4.5 text-left flex items-center justify-between gap-4 hover:bg-slate-50/70 transition">
+          <span class="font-bold text-sm sm:text-base text-clinical-ink leading-snug">${item.q}</span>
+          <svg data-faq-icon="${idx}" class="w-5 h-5 text-teal-700 shrink-0 transition-transform duration-200" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
+          </svg>
+        </button>
+        <div data-faq-panel="${idx}" class="hidden px-5 sm:px-6 pb-5 pt-1 text-sm text-clinical-muted leading-relaxed border-t border-slate-100">
+          ${item.a}
+        </div>
+      </div>
+    `).join('');
+
+    document.querySelectorAll('.faq-trigger').forEach((trigger) => {
+      trigger.addEventListener('click', () => {
+        const index = trigger.getAttribute('data-faq-index');
+        const panel = document.querySelector(`[data-faq-panel="${index}"]`);
+        const icon = document.querySelector(`[data-faq-icon="${index}"]`);
+        const isExpanded = trigger.getAttribute('aria-expanded') === 'true';
+
+        trigger.setAttribute('aria-expanded', isExpanded ? 'false' : 'true');
+        panel.classList.toggle('hidden', isExpanded);
+        icon.classList.toggle('rotate-180', !isExpanded);
+      });
+    });
+
+    // =========================================================================
+    // NAVIGASI MOBILE & TAHUN FOOTER
+    // =========================================================================
+    const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+    const mobileMenu = document.getElementById('mobile-menu');
+    const iconOpen = document.getElementById('menu-icon-open');
+    const iconClose = document.getElementById('menu-icon-close');
+
+    mobileMenuBtn.addEventListener('click', () => {
+      const isOpen = !mobileMenu.classList.contains('hidden');
+      mobileMenu.classList.toggle('hidden', isOpen);
+      iconOpen.classList.toggle('hidden', !isOpen);
+      iconClose.classList.toggle('hidden', isOpen);
+      mobileMenuBtn.setAttribute('aria-expanded', isOpen ? 'false' : 'true');
+    });
+
+    document.querySelectorAll('.mobile-nav-link').forEach((link) => {
+      link.addEventListener('click', () => {
+        mobileMenu.classList.add('hidden');
+        iconOpen.classList.remove('hidden');
+        iconClose.classList.add('hidden');
+        mobileMenuBtn.setAttribute('aria-expanded', 'false');
+      });
+    });
+
+    const tahunEl = document.getElementById('tahun-footer');
+    if (tahunEl) {
+      tahunEl.textContent = new Date().getFullYear();
+    }
+  </script>
+</body>
+</html>
